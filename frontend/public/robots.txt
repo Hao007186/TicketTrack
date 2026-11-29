@@ -1,0 +1,10 @@
+# 公開頁面讓搜尋引擎收錄；登入後才看得到的頁面和 API 不用爬
+User-agent: *
+Disallow: /api/
+Disallow: /watches
+Disallow: /notifications
+Disallow: /settings
+Disallow: /admin
+Disallow: /reset-password
+
+Sitemap: https://hao007186.com/sitemap.xml
