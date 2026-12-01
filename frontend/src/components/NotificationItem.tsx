@@ -16,36 +16,36 @@ export function NotificationItem({
     <li className="flex gap-3 py-4">
       <span
         aria-hidden
-        className={`mt-2 h-2 w-2 shrink-0 rounded-full ${n.is_read ? "bg-transparent" : "bg-blue-600"}`}
+        className={`mt-0.5 w-0.5 shrink-0 self-stretch ${n.is_read ? "bg-transparent" : "bg-gold"}`}
       />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           {n.link ? (
-            <Link to={n.link} className="font-medium hover:text-blue-700">
+            <Link to={n.link} className="font-medium underline-offset-4 hover:underline">
               {n.title}
             </Link>
           ) : (
             <span className="font-medium">{n.title}</span>
           )}
-          <time className="text-xs text-slate-500" dateTime={n.created_at}>
+          <time className="text-xs text-muted" dateTime={n.created_at}>
             {formatDateTime(n.created_at)}
           </time>
         </div>
-        <p className="mt-1 text-sm whitespace-pre-line text-slate-600">{n.body}</p>
+        <p className="mt-1 text-sm leading-relaxed whitespace-pre-line text-muted">{n.body}</p>
         <div className="mt-2 flex gap-4 text-sm">
           {n.booking_url && (
             <a
               href={n.booking_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-600 hover:underline"
+              className="text-hit underline underline-offset-4"
             >
               去訂票
             </a>
           )}
           {showMarkRead && !n.is_read && (
             <WriteButton
-              className="text-slate-500 hover:text-slate-800 disabled:cursor-not-allowed disabled:text-slate-300"
+              className="text-muted hover:text-night disabled:cursor-not-allowed disabled:text-rule"
               disabled={markRead.isPending}
               onClick={() => markRead.mutate(n.id)}
             >

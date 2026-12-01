@@ -3,7 +3,8 @@ import { Link, Navigate, useSearchParams } from "react-router";
 
 import { ApiError, errorMessage } from "../api/errors";
 import { useAuth } from "../auth/context";
-import { buttonPrimary, card, errorBox, input, label, successBox } from "../components/ui";
+import { buttonPrimary, cardFramed, errorBox, input, label, successBox } from "../components/ui";
+import { Wordmark } from "../components/Wordmark";
 import { safeNext } from "../lib/safeNext";
 
 export function LoginPage() {
@@ -78,7 +79,7 @@ export function LoginPage() {
             onChange={(e) => setPassword(e.target.value)}
           />
           <p className="mt-1 text-right text-sm">
-            <Link to="/forgot-password" className="text-blue-600 hover:underline">
+            <Link to="/forgot-password" className="text-hit underline underline-offset-4">
               忘記密碼？
             </Link>
           </p>
@@ -87,11 +88,11 @@ export function LoginPage() {
           登入
         </button>
       </form>
-      <p className="mt-4 text-center text-sm text-slate-600">
+      <p className="mt-4 text-center text-sm text-muted">
         還沒有帳號？
         <Link
           to={next ? `/register?next=${encodeURIComponent(next)}` : "/register"}
-          className="text-blue-600 hover:underline"
+          className="text-hit underline underline-offset-4"
         >
           註冊
         </Link>
@@ -102,12 +103,15 @@ export function LoginPage() {
 
 export function AuthCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mx-auto mt-16 w-full max-w-sm px-4">
-      <Link to="/" className="mb-6 block text-center text-2xl font-bold text-blue-600">
-        FareWatch
-      </Link>
-      <div className={card}>
-        <h1 className="mb-4 text-lg font-semibold">{title}</h1>
+    <div className="mx-auto w-full max-w-sm px-4 pt-16 pb-20">
+      <div className="mb-8 text-center">
+        <Link to="/" className="inline-block rounded-sm">
+          <Wordmark />
+        </Link>
+      </div>
+      <div className={`${cardFramed} px-8 py-9`}>
+        <h1 className="font-display text-xl font-medium tracking-[0.12em]">{title}</h1>
+        <div aria-hidden="true" className="mt-4 mb-7 h-px w-14 bg-gold" />
         {children}
       </div>
     </div>

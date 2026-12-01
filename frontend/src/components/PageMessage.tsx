@@ -11,9 +11,9 @@ export function PageMessage({
   backLabel?: string;
 }) {
   return (
-    <div className="py-16 text-center">
-      <p className="text-lg text-slate-700">{message}</p>
-      <Link to={backTo} className="mt-4 inline-block text-blue-600 hover:underline">
+    <div className="px-4 py-20 text-center">
+      <p className="font-display text-lg tracking-[0.08em] text-night">{message}</p>
+      <Link to={backTo} className="mt-5 inline-block text-sm text-hit underline underline-offset-4">
         {backLabel}
       </Link>
     </div>

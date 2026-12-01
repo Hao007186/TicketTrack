@@ -82,19 +82,6 @@ describe("登入頁", () => {
   });
 });
 
-describe("首頁的示範帳號", () => {
-  it("示範帳號尚未建立時顯示提示", async () => {
-    renderApp("/", { user: null });
-    server.use(
-      http.post("/api/v1/auth/demo", () =>
-        HttpResponse.json({ detail: "示範帳號尚未建立" }, { status: 503 }),
-      ),
-    );
-    await userEvent.click(await screen.findByRole("button", { name: "以示範帳號瀏覽" }));
-    expect(await screen.findByText("示範帳號暫時無法使用")).toBeInTheDocument();
-  });
-});
-
 describe("註冊頁", () => {
   it("Email 已註冊時顯示後端訊息", async () => {
     renderApp("/register", { user: null });

@@ -1,9 +1,42 @@
 @import "tailwindcss";
 
+/* 設計規格見 docs/superpowers/specs/2026-12-01-frontend-redesign-design.md */
 @theme {
   --font-sans: "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Chiron Sung HK", "Noto Serif TC", serif;
+  --font-latin: "Cormorant Garamond", Georgia, serif;
+
+  --color-night: #2b2724;
+  --color-night-2: #36312d;
+  --color-pearl: #edebe7;
+  --color-surface: #f7f6f3;
+  --color-muted: #6b635b;
+  --color-rule: #d8d3cb;
+  --color-edge: #8a8278;
+  --color-gold: #b59a6d;
+  --color-gold-soft: #d9c9a8;
+  --color-hit: #7a5a26;
+  --color-ok: #6f8a64;
+  --color-danger: #9b3b2f;
+  --color-on-night: #f1eadf;
+  --color-on-night-muted: #a79d90;
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased;
+  @apply bg-pearl text-night antialiased;
+}
+
+/* 核取方塊、單選鈕不要用瀏覽器預設的藍色 */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-night);
+}
+
+/* 淺底上的 focus 外框；深色區塊用 ui.ts 的 focusDark 覆寫
+   要放在 @layer base：不在任何 layer 的樣式會蓋過 Tailwind utilities，focusDark 就失效了 */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-hit);
+    outline-offset: 2px;
+  }
 }

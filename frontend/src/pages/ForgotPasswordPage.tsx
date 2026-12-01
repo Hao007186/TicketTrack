@@ -31,7 +31,10 @@ export function ForgotPasswordPage() {
       {sentMessage !== null ? (
         <div className="space-y-4">
           <p className={successBox}>{sentMessage}</p>
-          <Link to="/login" className="block text-center text-sm text-blue-600 hover:underline">
+          <Link
+            to="/login"
+            className="block text-center text-sm text-hit underline underline-offset-4"
+          >
             回到登入
           </Link>
         </div>
@@ -56,7 +59,7 @@ export function ForgotPasswordPage() {
             寄送重設信
           </button>
           <p className="text-center text-sm">
-            <Link to="/login" className="text-blue-600 hover:underline">
+            <Link to="/login" className="text-hit underline underline-offset-4">
               回到登入
             </Link>
           </p>

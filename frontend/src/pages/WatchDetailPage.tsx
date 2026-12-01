@@ -21,7 +21,14 @@ import { PageMessage, WATCH_MISSING } from "../components/PageMessage";
 import { PriceChart } from "../components/PriceChart";
 import { QueryError } from "../components/QueryError";
 import { StatusBadge } from "../components/StatusBadge";
-import { buttonDanger, buttonPrimary, buttonSecondary, card } from "../components/ui";
+import { PageBody, PageHeader } from "../components/PageHeader";
+import {
+  buttonDangerOnDark,
+  buttonOnDark,
+  buttonPrimary,
+  card,
+  cardFramed,
+} from "../components/ui";
 import { WriteButton } from "../components/WriteButton";
 import { routeLabel } from "../lib/airports";
 import { CABIN_LABELS, formatDate, formatDateTime, formatPrice, type Cabin } from "../lib/format";
@@ -46,6 +53,9 @@ const CHECK_HINTS: Partial<Record<InstantCheck["result"], string>> = {
   failed: CHECK_FAILED,
 };
 
+const notice = "border-l-2 border-gold bg-surface px-4 py-3 text-sm text-night";
+const sectionTitle = "font-display text-lg font-medium tracking-[0.1em]";
+
 function checkHint(watch: Watch, check: ReturnType<typeof useCheckState>): string | undefined {
   if (!check) return undefined;
   if (check.status === "pending") return "查價中…";
@@ -58,12 +68,32 @@ function checkHint(watch: Watch, check: ReturnType<typeof useCheckState>): strin
   return result && CHECK_HINTS[result];
 }
 
-function StatCard({ title, value, note }: { title: string; value: string; note?: string }) {
+function Stat({
+  title,
+  value,
+  note,
+  hit = false,
+}: {
+  title: string;
+  value: string;
+  note?: string;
+  hit?: boolean;
+}) {
   return (
-    <div className={card}>
-      <p className="text-sm text-slate-500">{title}</p>
-      <p className="mt-1 text-xl font-semibold">{value}</p>
-      {note && <p className="mt-1 text-xs text-slate-500">{note}</p>}
+    <div className="px-1 py-4 sm:px-6 sm:py-1">
+      <p className="text-xs tracking-[0.08em] text-muted">{title}</p>
+      {/* 價格用西文襯線數字；「尚無價格」這類中文說明用一般內文字型，避免粗體襯線太重 */}
+      {value.startsWith("NT$") || value === "—" ? (
+        <p
+          className={`mt-2 font-latin text-[26px] leading-tight font-semibold tabular-nums lining-nums ${hit ? "text-hit" : ""}`}
+        >
+          {/* 不要在「NT$」和數字之間斷行 */}
+          {value.replaceAll("NT$ ", "NT$ ")}
+        </p>
+      ) : (
+        <p className="mt-3 text-sm tracking-[0.06em] text-muted">{value}</p>
+      )}
+      {note && <p className="mt-1 text-xs text-muted">{note}</p>}
     </div>
   );
 }
@@ -86,52 +116,56 @@ function Header({ watch }: { watch: Watch }) {
   }
 
   return (
-    <div className="flex flex-wrap items-start justify-between gap-4">
-      <div>
-        <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-bold">{routeLabel(watch, airports)}</h1>
-          <StatusBadge status={watch.status} />
-        </div>
-        <p className="mt-1 text-sm text-slate-500">
-          {dates}・{watch.trip_type === "round_trip" ? "來回" : "單程"}・
-          {CABIN_LABELS[watch.cabin as Cabin] ?? watch.cabin}・{watch.adults} 人
-        </p>
-      </div>
-      <div className="flex gap-2">
-        {!expired && (
-          <>
-            <WriteButton
-              className={buttonSecondary}
-              onClick={() => navigate(`/watches/${watch.public_id}/edit`)}
-            >
-              編輯
-            </WriteButton>
-            <WriteButton
-              className={buttonSecondary}
-              disabled={setPaused.isPending}
-              onClick={() => setPaused.mutate(watch.status !== "paused")}
-            >
-              {watch.status === "paused" ? "恢復" : "暫停"}
-            </WriteButton>
-          </>
-        )}
-        <WriteButton
-          className={buttonDanger}
-          disabled={remove.isPending}
-          onClick={() => setConfirming(true)}
-        >
-          刪除
-        </WriteButton>
-      </div>
-      <ConfirmDialog
-        open={confirming}
-        title="刪除追蹤"
-        message="刪除後就不會再查價，價格紀錄也會一起刪除；已收到的通知會保留。"
-        confirmLabel="刪除"
-        onConfirm={() => void onDelete().catch(() => undefined)}
-        onCancel={() => setConfirming(false)}
-      />
-    </div>
+    <PageHeader
+      title={routeLabel(watch, airports)}
+      subtitle={
+        <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span className="rounded-full bg-surface px-3 py-1">
+            <StatusBadge status={watch.status} />
+          </span>
+          <span>{dates}</span>
+          <span>{watch.trip_type === "round_trip" ? "來回" : "單程"}</span>
+          <span>{CABIN_LABELS[watch.cabin as Cabin] ?? watch.cabin}</span>
+          <span>{watch.adults} 人</span>
+        </span>
+      }
+      actions={
+        <>
+          {!expired && (
+            <>
+              <WriteButton
+                className={buttonOnDark}
+                onClick={() => navigate(`/watches/${watch.public_id}/edit`)}
+              >
+                編輯
+              </WriteButton>
+              <WriteButton
+                className={buttonOnDark}
+                disabled={setPaused.isPending}
+                onClick={() => setPaused.mutate(watch.status !== "paused")}
+              >
+                {watch.status === "paused" ? "恢復" : "暫停"}
+              </WriteButton>
+            </>
+          )}
+          <WriteButton
+            className={buttonDangerOnDark}
+            disabled={remove.isPending}
+            onClick={() => setConfirming(true)}
+          >
+            刪除
+          </WriteButton>
+          <ConfirmDialog
+            open={confirming}
+            title="刪除追蹤"
+            message="刪除後就不會再查價，價格紀錄也會一起刪除；已收到的通知會保留。"
+            confirmLabel="刪除"
+            onConfirm={() => void onDelete().catch(() => undefined)}
+            onCancel={() => setConfirming(false)}
+          />
+        </>
+      }
+    />
   );
 }
 
@@ -159,80 +193,89 @@ function Detail({ watch }: { watch: Watch }) {
         : "—";
 
   return (
-    <div className="space-y-6">
+    <>
       <Header watch={watch} />
-      {hint && <p className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">{hint}</p>}
-      {check && <p className="rounded-lg bg-blue-50 px-4 py-3 text-sm text-blue-900">{check}</p>}
+      <PageBody>
+        <div className="space-y-6">
+          {hint && <p className={notice}>{hint}</p>}
+          {check && <p className={notice}>{check}</p>}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          title="目前最低價"
-          value={baseline?.latest_price != null ? formatPrice(baseline.latest_price) : "尚無價格"}
-          note={
-            baseline?.latest_observed_at
-              ? `${formatDateTime(baseline.latest_observed_at)} 查價`
-              : undefined
-          }
-        />
-        <StatCard title="目標價" value={formatPrice(watch.target_price)} />
-        <StatCard title="典型價格區間" value={typical} />
-        <StatCard title="歷史最低價" value={recordLow} />
-      </div>
-
-      <section className={card}>
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-semibold">價格走勢</h2>
-          <div className="flex gap-1" role="group" aria-label="期間">
-            {RANGES.map((r) => (
-              <button
-                key={r.value}
-                type="button"
-                aria-pressed={range === r.value}
-                className={`rounded-md px-3 py-1 text-sm ${
-                  range === r.value ? "bg-blue-600 text-white" : "text-slate-600 hover:bg-slate-100"
-                }`}
-                onClick={() => setRange(r.value)}
-              >
-                {r.text}
-              </button>
-            ))}
-          </div>
-        </div>
-        {prices.error ? (
-          <QueryError error={prices.error} onRetry={() => void prices.refetch()} />
-        ) : (
-          <PriceChart
-            points={prices.data ?? []}
-            targetPrice={watch.target_price}
-            typicalLow={baseline?.typical_low ?? null}
-            typicalHigh={baseline?.typical_high ?? null}
-          />
-        )}
-        {baseline?.latest_booking_url && (
-          <a
-            href={baseline.latest_booking_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${buttonPrimary} mt-4`}
+          <div
+            className={`${cardFramed} grid divide-y divide-rule px-6 py-5 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x`}
           >
-            去 Google Flights 訂票
-          </a>
-        )}
-      </section>
+            <Stat
+              title="目前最低價"
+              value={
+                baseline?.latest_price != null ? formatPrice(baseline.latest_price) : "尚無價格"
+              }
+              hit={baseline?.latest_price != null && baseline.latest_price <= watch.target_price}
+              note={
+                baseline?.latest_observed_at
+                  ? `${formatDateTime(baseline.latest_observed_at)} 查價`
+                  : undefined
+              }
+            />
+            <Stat title="目標價" value={formatPrice(watch.target_price)} />
+            <Stat title="典型價格區間" value={typical} />
+            <Stat title="歷史最低價" value={recordLow} />
+          </div>
 
-      <section className={card}>
-        <h2 className="font-semibold">最近通知</h2>
-        {notifications && notifications.length > 0 ? (
-          <ul className="divide-y divide-slate-100">
-            {notifications.map((n) => (
-              <NotificationItem key={n.id} notification={n} />
-            ))}
-          </ul>
-        ) : (
-          <p className="mt-3 text-sm text-slate-500">還沒有通知</p>
-        )}
-      </section>
-    </div>
+          <section className={card}>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <h2 className={sectionTitle}>價格走勢</h2>
+              <div className="flex gap-1" role="group" aria-label="期間">
+                {RANGES.map((r) => (
+                  <button
+                    key={r.value}
+                    type="button"
+                    aria-pressed={range === r.value}
+                    className={`rounded-full px-3.5 py-1 text-sm tracking-[0.06em] ${
+                      range === r.value ? "bg-night text-on-night" : "text-muted hover:text-night"
+                    }`}
+                    onClick={() => setRange(r.value)}
+                  >
+                    {r.text}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {prices.error ? (
+              <QueryError error={prices.error} onRetry={() => void prices.refetch()} />
+            ) : (
+              <PriceChart
+                points={prices.data ?? []}
+                targetPrice={watch.target_price}
+                typicalLow={baseline?.typical_low ?? null}
+                typicalHigh={baseline?.typical_high ?? null}
+              />
+            )}
+            {baseline?.latest_booking_url && (
+              <a
+                href={baseline.latest_booking_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${buttonPrimary} mt-4`}
+              >
+                去 Google Flights 訂票
+              </a>
+            )}
+          </section>
+
+          <section className={card}>
+            <h2 className={sectionTitle}>最近通知</h2>
+            {notifications && notifications.length > 0 ? (
+              <ul className="divide-y divide-rule">
+                {notifications.map((n) => (
+                  <NotificationItem key={n.id} notification={n} />
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-3 text-sm text-muted">還沒有通知</p>
+            )}
+          </section>
+        </div>
+      </PageBody>
+    </>
   );
 }
 
@@ -241,8 +284,18 @@ export function WatchDetailPage() {
   const { data: watch, error, refetch } = useWatch(id);
   if (error instanceof ApiError && error.status === 404)
     return <PageMessage message={WATCH_MISSING} />;
-  if (error) return <QueryError error={error} onRetry={() => void refetch()} />;
-  if (!watch) return <p className="text-slate-500">載入中…</p>;
+  if (error)
+    return (
+      <PageBody>
+        <QueryError error={error} onRetry={() => void refetch()} />
+      </PageBody>
+    );
+  if (!watch)
+    return (
+      <PageBody>
+        <p className="text-muted">載入中…</p>
+      </PageBody>
+    );
   // key：切換到另一個追蹤時重設期間的預設值
   return <Detail key={watch.public_id} watch={watch} />;
 }
