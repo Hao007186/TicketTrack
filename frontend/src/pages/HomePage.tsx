@@ -1,7 +1,5 @@
-import { useState } from "react";
 import { Link, Navigate } from "react-router";
 
-import { ApiError, errorMessage } from "../api/errors";
 import { useAuth } from "../auth/context";
 import { FareCard } from "../components/FareCard";
 import { StatusBadge } from "../components/StatusBadge";
@@ -45,24 +43,9 @@ function SampleFare() {
 }
 
 export function HomePage() {
-  const { user, loginDemo } = useAuth();
-  const [demoError, setDemoError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const { user } = useAuth();
 
   if (user) return <Navigate to="/watches" replace />;
-
-  async function startDemo() {
-    setDemoError(null);
-    setLoading(true);
-    try {
-      await loginDemo();
-    } catch (err) {
-      setDemoError(
-        err instanceof ApiError && err.status === 503 ? "示範帳號暫時無法使用" : errorMessage(err),
-      );
-      setLoading(false);
-    }
-  }
 
   return (
     <div className="min-h-screen bg-pearl">
@@ -114,27 +97,16 @@ export function HomePage() {
             價格跌到目標以下，就寄信給你。
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <button
-              type="button"
-              className={`${buttonPrimary} px-8 py-3 ${focusDark}`}
-              onClick={startDemo}
-              disabled={loading}
-            >
-              以示範帳號瀏覽
-            </button>
-            <Link to="/register" className={`${buttonOnDark} px-8 py-3`}>
+            <Link to="/register" className={`${buttonPrimary} px-8 py-3 ${focusDark}`}>
               註冊帳號
             </Link>
+            <Link to="/login" className={`${buttonOnDark} px-8 py-3`}>
+              登入
+            </Link>
           </div>
-          <div className="mt-5 space-y-1 text-xs tracking-[0.06em] text-on-night-muted">
-            <p>價格每天早上 8 點更新</p>
-            <p>不用註冊，直接看有價格資料的追蹤和通知</p>
-          </div>
-          {demoError && (
-            <p role="alert" className="mt-4 text-sm text-gold-soft">
-              {demoError}
-            </p>
-          )}
+          <p className="mt-5 text-xs tracking-[0.06em] text-on-night-muted">
+            價格每天早上 8 點更新
+          </p>
         </div>
       </section>
 

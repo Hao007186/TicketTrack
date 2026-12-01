@@ -42,7 +42,7 @@ describe("登入狀態", () => {
     renderApp("/settings", { user: alice });
     await userEvent.click(await screen.findByRole("button", { name: "Alice" }));
     await userEvent.click(screen.getByRole("menuitem", { name: "登出" }));
-    expect(await screen.findByRole("button", { name: "以示範帳號瀏覽" })).toBeInTheDocument();
+    expect(await screen.findByText("價格每天早上 8 點更新")).toBeInTheDocument();
     expect(loggedOut).toBe(true);
   });
 });
