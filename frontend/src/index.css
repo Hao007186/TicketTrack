@@ -26,6 +26,12 @@ body {
   @apply bg-pearl text-night antialiased;
 }
 
+/* 核取方塊、單選鈕不要用瀏覽器預設的藍色 */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-night);
+}
+
 /* 淺底上的 focus 外框；深色區塊用 ui.ts 的 focusDark 覆寫 */
 :focus-visible {
   outline: 2px solid var(--color-hit);

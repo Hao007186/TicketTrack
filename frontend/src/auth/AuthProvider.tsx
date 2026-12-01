@@ -95,7 +95,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   if (!ready) {
-    return <div className="grid min-h-screen place-items-center text-slate-500">載入中…</div>;
+    return <div className="grid min-h-screen place-items-center bg-pearl text-muted">載入中…</div>;
   }
   return <AuthContext.Provider value={auth}>{children}</AuthContext.Provider>;
 }

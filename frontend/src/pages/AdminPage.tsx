@@ -15,12 +15,13 @@ import { useAuth } from "../auth/context";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { QueryError } from "../components/QueryError";
 import { StatusBadge } from "../components/StatusBadge";
+import { PageBody, PageHeader } from "../components/PageHeader";
 import { buttonDanger, buttonSecondary, card } from "../components/ui";
 import { useToast } from "../components/useToast";
 import { formatDate, formatMonthDay, type WatchStatus } from "../lib/format";
 import { NotFoundPage } from "./NotFoundPage";
 
-const th = "px-3 py-2 text-left text-xs font-medium text-slate-500";
+const th = "px-3 py-2.5 text-left text-xs font-normal tracking-[0.08em] text-muted";
 const td = "px-3 py-2 text-sm";
 
 export function AdminPage() {
@@ -59,24 +60,28 @@ function AdminContent({ selfId }: { selfId: string }) {
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
-      <h1 className="text-2xl font-bold">後台</h1>
-      <UsageSection />
-      <UsersSection
-        selfId={selfId}
-        onDeactivate={(u) => setPending({ kind: "deactivate", user: u })}
-        onReactivate={(u) => void run(() => reactivate.mutateAsync(u.public_id), "已恢復帳號")}
-      />
-      <WatchesSection onDelete={(w) => setPending({ kind: "delete", watch: w })} />
-      <ConfirmDialog
-        open={pending !== null}
-        title={pending?.kind === "deactivate" ? "停用帳號" : "刪除追蹤"}
-        message={confirmMessage(pending)}
-        confirmLabel={pending?.kind === "deactivate" ? "停用" : "刪除"}
-        onConfirm={confirm}
-        onCancel={() => setPending(null)}
-      />
-    </div>
+    <>
+      <PageHeader title="後台" />
+      <PageBody>
+        <div className="space-y-6">
+          <UsageSection />
+          <UsersSection
+            selfId={selfId}
+            onDeactivate={(u) => setPending({ kind: "deactivate", user: u })}
+            onReactivate={(u) => void run(() => reactivate.mutateAsync(u.public_id), "已恢復帳號")}
+          />
+          <WatchesSection onDelete={(w) => setPending({ kind: "delete", watch: w })} />
+          <ConfirmDialog
+            open={pending !== null}
+            title={pending?.kind === "deactivate" ? "停用帳號" : "刪除追蹤"}
+            message={confirmMessage(pending)}
+            confirmLabel={pending?.kind === "deactivate" ? "停用" : "刪除"}
+            onConfirm={confirm}
+            onCancel={() => setPending(null)}
+          />
+        </div>
+      </PageBody>
+    </>
   );
 }
 
@@ -93,7 +98,7 @@ function confirmMessage(pending: Pending): string {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className={card}>
-      <h2 className="mb-4 text-lg font-semibold">{title}</h2>
+      <h2 className="mb-5 font-display text-lg font-medium tracking-[0.1em]">{title}</h2>
       {children}
     </section>
   );
@@ -118,12 +123,12 @@ function UsageSection() {
       {usage.error ? (
         <QueryError error={usage.error} onRetry={() => void usage.refetch()} />
       ) : !usage.data ? (
-        <p className="text-slate-500">載入中…</p>
+        <p className="text-muted">載入中…</p>
       ) : (
         <dl className="grid grid-cols-[10rem_1fr] gap-x-4 gap-y-2 text-sm">
           {usageRows(usage.data).map(([name, value]) => (
             <div key={name} className="contents">
-              <dt className="text-slate-500">{name}</dt>
+              <dt className="text-muted">{name}</dt>
               <dd>{value}</dd>
             </div>
           ))}
@@ -154,12 +159,12 @@ function UsersSection({
       {users.error ? (
         <QueryError error={users.error} onRetry={() => void users.refetch()} />
       ) : !users.data ? (
-        <p className="text-slate-500">載入中…</p>
+        <p className="text-muted">載入中…</p>
       ) : (
         <div className="overflow-x-auto">
           <table aria-label="帳號" className="w-full">
             <thead>
-              <tr className="border-b border-slate-200">
+              <tr className="border-b border-rule">
                 <th className={th}>Email</th>
                 <th className={th}>註冊日</th>
                 <th className={th}>佔名額</th>
@@ -167,7 +172,7 @@ function UsersSection({
                 <th className={th} />
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-rule">
               {users.data.map((u) => {
                 const protectedAccount = u.public_id === selfId || u.is_demo || u.role === "admin";
                 return (
@@ -213,14 +218,14 @@ function WatchesSection({ onDelete }: { onDelete: (w: AdminWatch) => void }) {
       {watches.error ? (
         <QueryError error={watches.error} onRetry={() => void watches.refetch()} />
       ) : !watches.data ? (
-        <p className="text-slate-500">載入中…</p>
+        <p className="text-muted">載入中…</p>
       ) : watches.data.length === 0 ? (
-        <p className="py-4 text-center text-slate-500">目前沒有佔名額的追蹤</p>
+        <p className="py-4 text-center text-muted">目前沒有佔名額的追蹤</p>
       ) : (
         <div className="overflow-x-auto">
           <table aria-label="追蹤" className="w-full">
             <thead>
-              <tr className="border-b border-slate-200">
+              <tr className="border-b border-rule">
                 <th className={th}>帳號</th>
                 <th className={th}>航線</th>
                 <th className={th}>出發日</th>
@@ -229,7 +234,7 @@ function WatchesSection({ onDelete }: { onDelete: (w: AdminWatch) => void }) {
                 <th className={th} />
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-rule">
               {watches.data.map((w) => (
                 <tr key={w.public_id}>
                   <td className={td}>{w.owner_email}</td>
