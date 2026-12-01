@@ -44,3 +44,6 @@ export function tabClassOnDark(active: boolean): string {
       : "border-transparent text-on-night-muted hover:text-on-night"
   }`;
 }
+
+// 深色底上的危險按鈕（danger 色在深色底上對比不足，改用亮色字，hover 才填 danger）
+export const buttonDangerOnDark = `${buttonBase} border border-on-night-muted text-on-night hover:border-danger hover:bg-danger disabled:text-on-night-muted disabled:hover:border-on-night-muted disabled:hover:bg-transparent ${focusDark}`;
