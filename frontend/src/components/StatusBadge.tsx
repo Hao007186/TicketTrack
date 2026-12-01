@@ -1,15 +1,17 @@
 import { STATUS_LABELS, type WatchStatus } from "../lib/format";
 
-const COLORS: Record<WatchStatus, string> = {
-  active: "bg-green-100 text-green-800",
-  queued: "bg-amber-100 text-amber-800",
-  paused: "bg-slate-200 text-slate-700",
-  expired: "bg-slate-100 text-slate-500",
+// 小圓點的顏色；文字一律用 night，不只靠顏色區分狀態
+const DOTS: Record<WatchStatus, string> = {
+  active: "bg-ok",
+  queued: "bg-gold",
+  paused: "bg-muted",
+  expired: "border border-muted",
 };
 
 export function StatusBadge({ status }: { status: WatchStatus }) {
   return (
-    <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${COLORS[status]}`}>
+    <span className="inline-flex items-center gap-2 text-xs tracking-[0.1em] whitespace-nowrap text-night">
+      <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${DOTS[status]}`} />
       {STATUS_LABELS[status]}
     </span>
   );

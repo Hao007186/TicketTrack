@@ -35,3 +35,12 @@ const noteBox = "border-l-2 bg-surface px-4 py-2.5 text-sm text-night";
 export const errorBox = `${noteBox} border-danger`;
 
 export const successBox = `${noteBox} border-ok`;
+
+/** 深色頁首帶狀區（PageHeader）裡的分頁樣式。 */
+export function tabClassOnDark(active: boolean): string {
+  return `border-b px-1 pb-2.5 text-sm tracking-[0.1em] ${focusDark} ${
+    active
+      ? "border-gold text-on-night"
+      : "border-transparent text-on-night-muted hover:text-on-night"
+  }`;
+}
