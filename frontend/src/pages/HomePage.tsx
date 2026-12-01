@@ -70,6 +70,20 @@ export function HomePage() {
         data-hero
         className="relative isolate flex min-h-[520px] flex-col overflow-hidden bg-night text-on-night sm:min-h-[600px]"
       >
+        {/* 裝飾用照片，沒載入時仍是 night 底色；來源見 public/images/CREDITS.md */}
+        <picture>
+          <source media="(max-width: 760px)" srcSet="/images/hero-900.webp" />
+          <img
+            src="/images/hero-2000.webp"
+            alt=""
+            fetchPriority="high"
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_55%]"
+          />
+        </picture>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(43,39,36,.6)_0%,rgba(43,39,36,.35)_45%,rgba(43,39,36,.88)_100%)]"
+        />
         <header className="relative z-10 mx-auto flex w-full max-w-[1100px] items-center justify-between px-4 py-5 sm:px-6">
           <Link to="/" className={`rounded-sm ${focusDark}`}>
             <Wordmark onDark />
