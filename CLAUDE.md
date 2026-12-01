@@ -18,8 +18,9 @@
   - **前端視覺改版**：深暖炭配香檳金、宋體標題、票卡式追蹤卡、首頁全幅照片（Pexels，授權見 `frontend/public/images/CREDITS.md`）；首頁拿掉示範帳號入口（後端 `/auth/demo` 保留）。已合併並自動部署（PR #32，`8e91c65`，2026-12-01）
 - **下一步**
   1. 首頁右上角的「登入」「註冊」拿掉：主視覺中央已經有「註冊帳號」「登入」按鈕，兩處重複（`frontend/src/pages/HomePage.tsx` 的 `<header>`，保留左上字標）
-  2. 改版留下的小問題：首頁 h2／h3 層級略亂；非管理員進 `/admin` 時畫面出現兩個字標；`WatchDetailPage` 的不換行空格改寫成 ` `
-  3. M2：LINE 通知（先問使用者 2026-11-11 的草案有沒有要改，再寫 spec）
+  2. 後台帳號加「刪除」：目前只有停用和恢復。刪除會牽動後端 API 和資料庫，而且刪了不能復原，要先寫 spec 再做。spec 要先確認：連帶刪掉哪些資料（追蹤、價格紀錄、通知、登入 token）、和停用怎麼區分、哪些帳號不能刪（自己、管理員、示範帳號，比照停用的規則）、確認框要怎麼寫
+  3. 改版留下的小問題：首頁 h2／h3 層級略亂；非管理員進 `/admin` 時畫面出現兩個字標；`WatchDetailPage` 的不換行空格改寫成 ` `
+  4. M2：LINE 通知（先問使用者 2026-11-11 的草案有沒有要改，再寫 spec）
 - 本機前端：Windows 擋 vitest 和 Tailwind 原生模組，測試與 build 要在 `node:24-bookworm-slim` 容器裡跑（Docker Desktop 平常沒開，要先啟動）
 - 正式環境：`https://hao007186.com`，AWS ap-southeast-2（帳號只開放雪梨），部署步驟見 `docs/deploy-runbook.md`
 - 架構文件是草稿第 3 版：`docs/architecture.md` 是總覽，`docs/01-requirements.md` ~ `docs/06-operations.md` 是 SDLC 6 個階段
