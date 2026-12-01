@@ -5,7 +5,7 @@ import { FareCard } from "../components/FareCard";
 import { PageBody, PageHeader } from "../components/PageHeader";
 import { QueryError } from "../components/QueryError";
 import { StatusBadge } from "../components/StatusBadge";
-import { buttonPrimary, tabClassOnDark } from "../components/ui";
+import { buttonPrimary, focusDark, tabClassOnDark } from "../components/ui";
 import { useAuth } from "../auth/context";
 import { airportName, routeLabel } from "../lib/airports";
 import { formatPrice } from "../lib/format";
@@ -72,7 +72,7 @@ export function WatchListPage() {
             {full && !isDemo && <span className="text-sm text-on-night-muted">名額已滿</span>}
             <button
               type="button"
-              className={buttonPrimary}
+              className={`${buttonPrimary} ${focusDark}`}
               disabled={isPending || (full && !isDemo)}
               onClick={() => navigate("/watches/new")}
             >

@@ -32,8 +32,11 @@ input[type="radio"] {
   accent-color: var(--color-night);
 }
 
-/* 淺底上的 focus 外框；深色區塊用 ui.ts 的 focusDark 覆寫 */
-:focus-visible {
-  outline: 2px solid var(--color-hit);
-  outline-offset: 2px;
+/* 淺底上的 focus 外框；深色區塊用 ui.ts 的 focusDark 覆寫
+   要放在 @layer base：不在任何 layer 的樣式會蓋過 Tailwind utilities，focusDark 就失效了 */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-hit);
+    outline-offset: 2px;
+  }
 }

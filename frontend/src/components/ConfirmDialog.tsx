@@ -22,7 +22,7 @@ export function ConfirmDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="confirm-title"
-        className={`${card} w-full max-w-sm`}
+        className={`${card} w-full max-w-sm text-night`}
       >
         <h2 id="confirm-title" className="font-display text-lg font-medium tracking-[0.1em]">
           {title}
