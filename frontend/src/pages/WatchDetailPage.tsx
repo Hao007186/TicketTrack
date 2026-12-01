@@ -82,11 +82,17 @@ function Stat({
   return (
     <div className="px-1 py-4 sm:px-6 sm:py-1">
       <p className="text-xs tracking-[0.08em] text-muted">{title}</p>
-      <p
-        className={`mt-2 font-latin text-[26px] leading-tight font-semibold tabular-nums lining-nums ${hit ? "text-hit" : ""}`}
-      >
-        {value}
-      </p>
+      {/* 價格用西文襯線數字；「尚無價格」這類中文說明用一般內文字型，避免粗體襯線太重 */}
+      {value.startsWith("NT$") || value === "—" ? (
+        <p
+          className={`mt-2 font-latin text-[26px] leading-tight font-semibold tabular-nums lining-nums ${hit ? "text-hit" : ""}`}
+        >
+          {/* 不要在「NT$」和數字之間斷行 */}
+          {value.replaceAll("NT$ ", "NT$ ")}
+        </p>
+      ) : (
+        <p className="mt-3 text-sm tracking-[0.06em] text-muted">{value}</p>
+      )}
       {note && <p className="mt-1 text-xs text-muted">{note}</p>}
     </div>
   );

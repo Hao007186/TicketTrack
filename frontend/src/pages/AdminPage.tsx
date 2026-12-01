@@ -22,6 +22,8 @@ import { formatDate, formatMonthDay, type WatchStatus } from "../lib/format";
 import { NotFoundPage } from "./NotFoundPage";
 
 const th = "px-3 py-2.5 text-left text-xs font-normal tracking-[0.08em] text-muted";
+// 表格列裡的按鈕縮小，避免把每一列撐高
+const tableButton = "px-4! py-1! text-xs!";
 const td = "px-3 py-2 text-sm";
 
 export function AdminPage() {
@@ -185,7 +187,7 @@ function UsersSection({
                       {protectedAccount ? null : u.is_active ? (
                         <button
                           type="button"
-                          className={buttonDanger}
+                          className={`${buttonDanger} ${tableButton}`}
                           onClick={() => onDeactivate(u)}
                         >
                           停用
@@ -193,7 +195,7 @@ function UsersSection({
                       ) : (
                         <button
                           type="button"
-                          className={buttonSecondary}
+                          className={`${buttonSecondary} ${tableButton}`}
                           onClick={() => onReactivate(u)}
                         >
                           恢復
@@ -247,7 +249,11 @@ function WatchesSection({ onDelete }: { onDelete: (w: AdminWatch) => void }) {
                   </td>
                   <td className={td}>{formatMonthDay(w.created_at)}</td>
                   <td className={`${td} text-right`}>
-                    <button type="button" className={buttonDanger} onClick={() => onDelete(w)}>
+                    <button
+                      type="button"
+                      className={`${buttonDanger} ${tableButton}`}
+                      onClick={() => onDelete(w)}
+                    >
                       刪除
                     </button>
                   </td>

@@ -179,7 +179,7 @@ function TargetPriceHelp({
   return (
     <div className="mt-2 space-y-1">
       <WriteButton
-        className={buttonSecondary}
+        className={`${buttonSecondary} w-full px-4! tracking-[0.04em]!`}
         disabled={!cond || check.isPending || limitReached}
         onClick={onCheck}
       >

@@ -60,6 +60,10 @@ export function HomePage() {
             src="/images/hero-2000.webp"
             alt=""
             fetchPriority="high"
+            // 載入失敗時隱藏，避免出現瀏覽器的破圖圖示
+            onError={(e) => {
+              e.currentTarget.hidden = true;
+            }}
             className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_55%]"
           />
         </picture>
