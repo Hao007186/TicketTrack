@@ -68,7 +68,7 @@ export function RegisterPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
-          <p className="mt-1 text-xs text-slate-500">至少 {MIN_PASSWORD} 個字元</p>
+          <p className="mt-1 text-xs text-muted">至少 {MIN_PASSWORD} 個字元</p>
         </div>
         <div>
           <label htmlFor="display-name" className={label}>
@@ -86,9 +86,9 @@ export function RegisterPage() {
           註冊
         </button>
       </form>
-      <p className="mt-4 text-center text-sm text-slate-600">
+      <p className="mt-4 text-center text-sm text-muted">
         已經有帳號？
-        <Link to="/login" className="text-blue-600 hover:underline">
+        <Link to="/login" className="text-hit underline underline-offset-4">
           登入
         </Link>
       </p>
